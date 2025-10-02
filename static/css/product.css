@@ -1,0 +1,65 @@
+/* Product Card Design for Category Detail Page */
+.product-card {
+    background: #fff8ee;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1.5px 6px rgba(219, 180, 21, 0.08);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    height: 100%;
+    position: relative;
+}
+
+.product-card:hover {
+    box-shadow: 0 8px 32px rgba(219, 125, 56, 0.15), 0 2px 8px rgba(219, 180, 21, 0.12);
+}
+
+.product-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    background: #f4e3c1;
+}
+
+.fav-btn {
+    background: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-info {
+    background: #f4e3c1;
+    padding: 18px 8px 14px 8px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.product-name {
+    font-size: 1.3rem;
+    color: #222;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+    font-family: 'League Spartan', sans-serif;
+}
+
+.product-price {
+    font-size: 1.1rem;
+    color: #222;
+    font-weight: 600;
+}
+
+.product-unit {
+    font-size: 0.9rem;
+    color: #222;
+    font-weight: 400;
+    margin-left: 2px;
+}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/category.css' %}">
+<div class="container-fluid py-5">
+    <h2 class="text-center fw-bold mb-4 fs-1" style="color:#dbb415;">OUR PRODUCTS</h2>
+    {% if search_results is not None %}
+        <div class="row gap-4 justify-content-center">
+            {% if search_results %}
+                {% for product in search_results %}
+                    <div class="col-md-4 col-lg-3 mb-4">
+  <div class="product-card rounded-4 shadow-sm position-relative overflow-hidden" style="background:#fdf7ef;">
+    <a href="/product/{{ product.id }}/" class="text-decoration-none">
+      <div class="position-relative">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" class="w-100 d-block product-img-top" style="aspect-ratio:1/1;object-fit:cover;border-radius:18px 18px 0 0;" alt="{{ product.name }}">
+        {% endif %}
+        <button class="wishlist-btn position-absolute top-0 end-0 m-2 btn btn-light rounded-circle p-2" style="z-index:2;">
+          <i class="fa-regular fa-heart fs-4"></i>
+        </button>
+      </div>
+      <div class="product-info-bar w-100 px-3 py-2 text-center" style="background:#f9eedc;">
+        <div class="fw-bold fs-4 text-dark lh-1" style="letter-spacing:1px;">{{ product.name|upper }}</div>
+        <div class="fs-5 fw-semibold mt-1">FROM: ₹{{ product.price }} <span class="fs-6 fw-normal text-dark">PER KG</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center">
+                    <div class="alert alert-warning mt-5">No products found for <b>{{ query }}</b>.</div>
+                </div>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="row gap-5 justify-content-center">
+            {% for category in categories %}
+            <div class="col-md-4 col-lg-3">
+                <a href="/products/{{ category.name|slugify }}/" class="text-decoration-none">
+        <div class="category-card mb-4">
+            {% if category.image %}
+            <img src="{{ category.image.url }}" class="category-img" alt="{{ category.name }}">
+            {% endif %}
+            <div class="category-info text-center">
+                <div class="category-name fs-4 fw-bold">{{ category.name|upper }}</div>
+                <div class="category-count">{{ category.product_count }} TYPES</div>
+            </div>
+        </div>
+    </a>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

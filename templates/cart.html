@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load cart_extras %}
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4 fw-bold">My Cart</h2>
+    {% if cart_items %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td class="d-flex align-items-center">
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="width:70px;height:70px;object-fit:cover;" class="rounded me-3">
+                        <span class="fw-semibold">{{ item.product.name }}</span>
+                    </td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹ {{ item.product.price }}</td>
+                    <td>₹ {{ item.product.price|mul:item.quantity|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="text-end fs-4 fw-bold mt-3">
+        Cart Total: ₹ {{ total }}
+    </div>
+    <div class="text-end mt-4">
+        <a href="/checkout/" class="btn btn-lg" style="background:#dbb415;color:#fff;font-weight:700;border-radius:2rem;box-shadow:none;padding:0.75rem 2.5rem;">PAY & ORDER NOW</a>
+    </div>
+    {% else %}
+    <div class="alert alert-warning">Your cart is empty.</div>
+    {% endif %}
+</div>
+{% endblock %}

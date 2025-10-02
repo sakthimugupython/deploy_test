@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    .product-title {
+        font-weight: 600;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .product-description {
+        font-size: 1.1rem;
+        color: #222;
+        font-weight: 600;
+    }
+
+    .product-price {
+        color: #dbb415;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .weight-btn-group button {
+        background: #fff8ee;
+        border: 1.5px solid #dbb415;
+        color: #222;
+        border-radius: 1.5rem;
+        font-weight: 600;
+        padding: 0.3rem 1.1rem;
+        margin-right: 0.5rem;
+        transition: background 0.15s;
+    }
+
+    .weight-btn-group button.active,
+    .weight-btn-group button:hover {
+        background: #dbb415;
+        color: #fff;
+    }
+
+    .add-to-cart-btn,
+    .buy-now-btn {
+        background: #dbb415;
+        color: #fff;
+        border-radius: 1.5rem;
+        font-weight: 700;
+        border: none;
+        padding: 0.6rem 2.2rem;
+        font-size: 1.1rem;
+        margin-right: 0.7rem;
+    }
+
+    .add-to-cart-btn:hover,
+    .buy-now-btn:hover {
+        background: #222;
+        color: #fff;
+    }
+
+    .product-section {
+        margin-top: 2.5rem;
+    }
+
+    .product-section h5 {
+        font-weight: 700;
+        color: #de7d38;
+        margin-bottom: 0.7rem;
+        font-size: 1.5rem;
+        margin-left: 1rem;
+    }
+
+    .product-section .section-content {
+        background: #fff;
+        border-radius: 12px;
+        padding: 1.2rem;
+        font-size: 1rem;
+        color: #222;
+    }
+
+    .related-products-title {
+        color: #de7d38;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-top: 2.5rem;
+        margin-left: 1rem;
+    }
+
+    .related-products-row {
+        margin-top: 1.2rem;
+    }
+
+    .related-card {
+        background: #fff8ee;
+        border-radius: 16px;
+        box-shadow: 0 2px 12px #d2b47b20;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .related-card img {
+        max-height: 120px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 0.7rem;
+    }
+
+    .related-card .product-name {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #222;
+        margin-bottom: 0.2rem;
+    }
+
+    .related-card .product-price {
+        color: #dbb415;
+        font-size: 1rem;
+    }
+
+    @media (max-width: 991px) {
+        .product-detail-container {
+            padding: 18px 2vw;
+        }
+    }
+.price-highlight {
+    background: #fff8ee;
+    transition: background 0.25s;
+    border-radius: 0.5em;
+}
+</style>
+<div class="product-detail-bg py-5" data-product-id="{{ product.id }}">
+    <div class="product-detail-container row g-4 align-items-start">
+        <div class="col-md-5 text-center">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid rounded shadow" style="height: 450px;width: 500px;">
+        </div>
+        <div class="col-md-7">
+            <div class="product-title">{{ product.name|upper }}</div>
+            <div class="product-description">{{ product.description }}</div>
+            <div class="product-price">₹ <span id="live-product-price">{{ product.price }}</span> <span style="font-size:1rem;font-weight:400;">INCL. ALL TAXES</span></div>
+            <div class="weight-btn-group mb-3" id="weight-btn-group">
+    <button class="active" data-weight="0.5">500G</button>
+    <button data-weight="1">1 KG</button>
+    <button data-weight="2">2 KG</button>
+    <button data-weight="3">3 KG</button>
+    <button data-weight="4">4 KG</button>
+    <button data-weight="5">5 KG</button>
+</div>
+<input type="hidden" id="selected-weight" name="weight" value="0.5" />
+            <div class="d-flex align-items-center mb-3">
+                <span style="font-weight:600;">QUANTITY:</span>
+                <input type="number" min="1" value="1" class="form-control ms-2" style="width:70px;display:inline-block;" id="quantity-input">
+            </div>
+            <div class="mb-3">
+                <button class="add-to-cart-btn" id="add-to-cart-btn">ADD TO CART</button>
+            </div>
+            <div class="row g-1 mt-5 fs-5">
+                <div class="col-4 text-center">
+                    <i class="fa-solid fa-lock fa-lg mb-2" style="color:#dbb415;"></i><br>100% secure payment
+                </div>
+                <div class="col-4 text-center">
+                    <i class="fa-solid fa-clock fa-lg mb-2" style="color:#dbb415;"></i><br>24 hour preparation time
+                </div>
+                <div class="col-4 text-center">
+                    <i class="fa-solid fa-leaf fa-lg mb-2" style="color:#dbb415;"></i><br>100% vegetarian
+                </div>
+            </div>
+        </div>
+        <div class="col-12 product-section">
+            <h5>Nutrition:</h5>
+            <div class="section-content">{{ product.nutrition|default:'Nutrition details coming soon.' }}</div>
+        </div>
+        <div class="col-12 col-md-6 product-section">
+            <h5>Ingredients:</h5>
+            <div class="section-content">{{ product.ingredients|default:'Ingredients coming soon.' }}</div>
+        </div>
+        <div class="col-12 col-md-6 product-section">
+            <h5>Allergies:</h5>
+            <div class="section-content">{{ product.allergies|default:'Allergy info coming soon.' }}</div>
+        </div>
+        <div class="col-12">
+            <div class="related-products-title">YOU MAY ALSO LIKE</div>
+            <div class="row related-products-row">
+                {% for rel in related_products %}
+                <div class="col-md-4 col-12 mb-3">
+                    <div class="related-card">
+                        <a href="{% url 'product_detail' rel.id %}" class="text-decoration-none">
+                            <img src="{{ rel.image.url }}" alt="{{ rel.name }}">
+                            <div class="product-name">{{ rel.name|upper }}</div>
+                            <div class="product-price">FROM: ₹{{ rel.price }} PER KG</div>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{% static 'js/cart.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,247 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    body {
+        background: #fbf4eb;
+    }
+
+    .checkout-section {
+        background: #fff8ee;
+        border-radius: 18px;
+        padding: 2rem 2rem 1rem 2rem;
+        box-shadow: 0 2px 16px #e4d2b020;
+    }
+
+    .checkout-title {
+        color: #de7d38;
+        font-weight: 700;
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .checkout-label {
+        font-weight: 600;
+        color: #de7d38;
+        font-size: 1rem;
+    }
+
+    .checkout-input,
+    textarea {
+        border-radius: 0.8rem;
+        border: 1.5px solid #dbb415;
+        background: #fff;
+        color: #222;
+    }
+
+    .checkout-input:focus,
+    textarea:focus {
+        border-color: #de7d38;
+        box-shadow: none;
+    }
+
+    .checkout-btn {
+        background: #dbb415;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 2rem;
+        box-shadow: none;
+        padding: 0.75rem 2.5rem;
+        border: none;
+        font-size: 1.1rem;
+    }
+
+    .payment-box {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 2px 12px #d2b47b20;
+        padding: 1.3rem;
+        margin-bottom: 2rem;
+    }
+
+    .pay-radio {
+        accent-color: #dbb415;
+        width: 1.3rem;
+        height: 1.3rem;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.4rem;
+    }
+
+    .summary-label {
+        color: #222;
+        font-weight: 500;
+    }
+
+    .summary-value {
+        color: #222;
+        font-weight: 700;
+    }
+
+    .summary-total {
+        font-size: 1.5rem;
+        color: #de7d38;
+        font-weight: 800;
+    }
+</style>
+<div class="container my-5">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="checkout-section mb-4">
+                <div class="checkout-title">ADD ADDRESS</div>
+                <form id="addressForm">
+                    <div class="mb-3">
+                        <label class="checkout-label">NAME*</label>
+                        <input type="text" class="form-control checkout-input" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="checkout-label">DELIVERY LOCATION*</label>
+                        <input type="text" class="form-control checkout-input" name="location" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="checkout-label">MOBILE NO*</label>
+                        <input type="text" class="form-control checkout-input" name="mobile" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="checkout-label">ADD NOTES</label>
+                        <input type="text" class="form-control checkout-input" name="notes">
+                    </div>
+                    <div class="mb-3">
+                        <label class="checkout-label">ADDRESS*</label>
+                        <textarea class="form-control checkout-input" name="address" rows="2" required></textarea>
+                    </div>
+                    <button type="submit" class="checkout-btn w-100">ADD ADDRESS</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-6 d-flex flex-column align-items-center">
+            <div class="checkout-title">PAYMENT OPTIONS</div>
+            <div class="payment-box mb-4">
+                <div class="mb-3 d-flex align-items-center">
+                    <input type="radio" name="payment" id="upi" class="pay-radio me-2">
+                    <label for="upi" class="fw-bold me-2">Pay Upi</label>
+                    <input type="text" class="form-control checkout-input ms-2" placeholder="Upi Id" style="max-width:160px;">
+                </div>
+                <div class="mb-3 d-flex align-items-center">
+                    <input type="radio" name="payment" id="wallet" class="pay-radio me-2">
+                    <label for="wallet" class="fw-bold me-2">Pay Wallet</label>
+                    <input type="text" class="form-control checkout-input ms-2" placeholder="Wallet Id" style="max-width:160px;">
+                </div>
+                <div class="mb-3 d-flex align-items-center">
+                    <input type="radio" name="payment" id="card" class="pay-radio me-2">
+                    <label for="card" class="fw-bold me-2">Pay Credit Card</label>
+                    <input type="text" class="form-control checkout-input ms-2" placeholder="Credit Card Id" style="max-width:160px;">
+                </div>
+            </div>
+            <div class="checkout-section">
+                <div class="summary-row"><span class="summary-label">QUANTITY</span><span class="summary-value">{{ cart_items.0.quantity|default:'1' }} KG CAKE</span></div>
+                <div class="summary-row"><span class="summary-label">TOTAL PRODUCT PRICE</span><span class="summary-value">+₹{{ total_price }}</span></div>
+                <div class="summary-row"><span class="summary-label">DISCOUNT AMOUNT 15%</span><span class="summary-value">-₹{{ discount }}</span></div>
+                <div class="summary-row"><span class="summary-label">DELIVERY FEE</span><span class="summary-value">+₹{{ delivery_fee }}</span></div>
+                <div class="summary-row"><span class="summary-label">INCL. GST/5%</span><span class="summary-value">+₹{{ gst }}</span></div>
+                <div class="summary-row summary-total"><span>TOTAL PRICE AMOUNT</span><span>₹ {{ final_total }}</span></div>
+                <div id="checkout-alert" class="alert alert-danger d-none mt-2"></div>
+<button class="checkout-btn w-100 mt-3" id="pay-order-btn" type="button">PAY & ORDER NOW</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const payBtn = document.getElementById('pay-order-btn');
+    const alertBox = document.getElementById('checkout-alert');
+    payBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        alertBox.classList.add('d-none');
+        // Get address fields
+        const form = document.getElementById('addressForm');
+        const name = form.name.value.trim();
+        const location = form.location.value.trim();
+        const mobile = form.mobile.value.trim();
+        const address = form.address.value.trim();
+        const payment = document.querySelector('input[name="payment"]:checked');
+        if (!name || !location || !mobile || !address) {
+            alertBox.textContent = 'Please fill in all required address fields.';
+            alertBox.classList.remove('d-none');
+            return;
+        }
+        if (!payment) {
+            alertBox.textContent = 'Please select a payment method.';
+            alertBox.classList.remove('d-none');
+            return;
+        }
+        // If Razorpay (card) is selected, launch Razorpay widget
+        if (payment.id === 'card') {
+            var options = {
+                "key": "{{ razorpay_key_id }}",
+                "amount": "{{ final_total|floatformat:2 }}" * 100, // in paise
+                "currency": "INR",
+                "name": "Cheri Bakery",
+                "description": "Order Payment",
+                "order_id": "{{ razorpay_order_id }}",
+                "handler": function (response){
+                    // Send payment info to backend for verification
+                    var form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = '/razorpay/callback/';
+                    var csrfToken = '{{ csrf_token }}';
+                    var csrfInput = document.createElement('input');
+                    csrfInput.type = 'hidden';
+                    csrfInput.name = 'csrfmiddlewaretoken';
+                    csrfInput.value = csrfToken;
+                    form.appendChild(csrfInput);
+                    var fields = {
+                        'razorpay_payment_id': response.razorpay_payment_id,
+                        'razorpay_order_id': response.razorpay_order_id,
+                        'razorpay_signature': response.razorpay_signature
+                    };
+                    for (var key in fields) {
+                        var input = document.createElement('input');
+                        input.type = 'hidden';
+                        input.name = key;
+                        input.value = fields[key];
+                        form.appendChild(input);
+                    }
+                    document.body.appendChild(form);
+                    form.submit();
+                },
+                "theme": {"color": "#F37254"}
+            };
+            var rzp1 = new Razorpay(options);
+            rzp1.open();
+            return;
+        }
+        // AJAX POST to /checkout/
+        fetch('/checkout/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': (document.cookie.match(/csrftoken=([^;]+)/)||[])[1] || ''
+            },
+            body: JSON.stringify({
+                address_id: document.getElementById('addressSelect') ? document.getElementById('addressSelect').value : null,
+                name, location, mobile, address,
+                payment: payment.id,
+                notes: form.notes.value
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'success') {
+                window.location.href = `/order/success/${data.order_id}/`;
+            } else {
+                alertBox.textContent = data.message || 'Order failed.';
+                alertBox.classList.remove('d-none');
+            }
+        })
+        .catch(() => {
+            alertBox.textContent = 'Could not process your order.';
+            alertBox.classList.remove('d-none');
+        });
+    });
+});
+</script>
+{% endblock %}

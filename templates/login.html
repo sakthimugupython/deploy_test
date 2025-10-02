@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+<!-- Top auth bar (Login highlighted) -->
+<header class="auth-bar border-bottom">
+    <div class="container d-flex align-items-center py-3 position-relative">
+        <div class="login-wrap d-inline-flex align-items-center gap-2">
+            <a href="/login/" class="auth-link login d-inline-flex align-items-center gap-2 text-white">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>Login</span>
+            </a>
+        </div>
+        <div class="ms-auto register-outline d-inline-flex align-items-center" style="background-color: var(--accent);">
+            <a href="/register/" class="auth-link text-white register d-inline-flex align-items-center gap-2">
+                <i class="fa-regular fa-user"></i>
+                <span>Register</span>
+            </a>
+        </div>
+    </div>
+</header>
+<main class="py-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <!-- Form on left -->
+            <div class="col-lg-6">
+                <form id="loginForm" class="login-form" method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">E-Mail</label>
+                        <input type="email" class="form-control form-bakery" name="email" id="email" placeholder="Enter Your E-Mail" required />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Password</label>
+                        <input type="password" class="form-control form-bakery" name="password" id="password" placeholder="Enter Your Password" required />
+                    </div>
+                    <button class="btn btn-logins w-100 py-3 mb-3" type="submit">Login</button>
+                    <div id="popup-error" class="popup-error" style="display:none;"></div>
+                    <div class="d-flex flex-column gap-2 small-links">
+                        <a href="#" class="link-terms">Lost Your Password</a>
+                        <div class="fw-bold">Don't Have An Account? <a class="link-terms fw-bold" href="/register/">Register</a></div>
+                    </div>
+                </form>
+            </div>
+            <!-- Image on right -->
+            <div class="col-lg-6">
+                <div class="tilt-frame mx-auto rotate-right">
+                    <img src="{% static 'images/loginlogo.png' %}" alt="Dessert" class="tilt-photo" />
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script>
+    function showPopupError(msg) {
+        var popup = document.getElementById('popup-error');
+        popup.textContent = msg;
+        popup.style.display = 'block';
+        setTimeout(() => {
+            popup.style.display = 'none';
+        }, 2000);
+    }
+    document.getElementById('loginForm').onsubmit = function(e) {
+        var email = document.getElementById('email').value.trim();
+        var password = document.getElementById('password').value.trim();
+        if (!email || !password) {
+            showPopupError('Both fields are required.');
+            e.preventDefault();
+            return false;
+        }
+    };
+{% if error %}
+showPopupError("{{ error|escapejs }}");
+{% endif %}
+</script>
+<div id="loginPopup" class="popup-message" style="display:none;"></div>
+<script>
+function showLoginPopup(msg, success=false) {
+    var popup = document.getElementById('loginPopup');
+    popup.innerText = msg;
+    popup.style.background = success ? '#e7f9e5' : '#ffd6d6';
+    popup.style.color = success ? '#217a3c' : '#c0392b';
+    popup.style.display = 'block';
+    setTimeout(function(){ popup.style.display = 'none'; }, 4000);
+}
+{% if error %}
+showLoginPopup("{{ error|escapejs }}");
+{% endif %}
+{% if success %}
+showLoginPopup("{{ success|escapejs }}", true);
+{% endif %}
+</script>
+{% endblock %}

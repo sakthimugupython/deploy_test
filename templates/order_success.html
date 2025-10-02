@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5" style="background:#fbf4eb">
+    <div class="text-center mb-4">
+        <h4 class="fw-bold">THE ORDER WAS PROCESSED, FULFILLED, AND DELIVERED<br>AS WITHIN ONE DAY</h4>
+    </div>
+    <div class="row g-4 align-items-start">
+        <div class="col-12 text-center">
+            <h5 class="fw-bold mb-3">ORDER SUMMARY</h5>
+            <div class="mb-2"><b>PRODUCT ID:</b> {{ order.order_code }}</div>
+            <div class="mb-2"><b>ORDERED DATE:</b> {{ order.created_at|date:'d-m-Y H:i A' }}</div>
+            <div class="mb-2"><b>EXPECTED DELIVER DATE:</b> {{ expected_date }}</div>
+            <div class="mb-2"><b>ORDER STATUS:</b> <span class="badge bg-warning text-dark">{{ order.delivery_status }}</span></div>
+          
+            {% if show_invoice %}
+            <a href="{% url 'download_invoice' order.order_code %}" class="btn btn-success mt-3">Download Invoice PDF</a>
+            {% endif %}
+        </div>
+    </div>
+    <style>
+        .timeline {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            background: #dbb415;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 2px #dbb415;
+        }
+
+        .timeline-item.active .timeline-dot {
+            background: #dbb415;
+        }
+
+        .timeline-item:not(.active) .timeline-dot {
+            background: #ccc;
+        }
+
+        .tracking-icon {
+            display: inline-block;
+        }
+    </style>
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+{% endblock %}

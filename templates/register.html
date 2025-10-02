@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+<!-- Top auth bar -->
+<header class="auth-bar border-bottom">
+    <div class="container position-relative d-flex align-items-center py-3">
+        <a href="/login/" class="auth-link login d-inline-flex align-items-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Login</span>
+        </a>
+        <div class="ms-auto register-wrap d-inline-flex align-items-center">
+            <a href="/register/" class="auth-link register d-inline-flex align-items-center gap-2">
+                <i class="fa-regular fa-user"></i>
+                <span>Register</span>
+            </a>
+        </div>
+    </div>
+</header>
+<main class="py-5 py-lg-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <!-- Form -->
+            <div class="col-lg-6 order-1 order-lg-2">
+                <form id="registerForm" class="register-form" method="post" action="" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">E-Mail</label>
+                        <input type="email" class="form-control form-bakery" name="email" id="email" placeholder="Enter Your E-Mail" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Password</label>
+                        <input type="password" class="form-control form-bakery" name="password" id="password" placeholder="Enter Your Password" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Confirm Password</label>
+                        <input type="password" class="form-control form-bakery" name="confirm_password" id="confirm_password" placeholder="Confirm Your Password" required />
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="form-label fw-bold">First Name</label>
+                            <input type="text" class="form-control form-bakery" name="first_name" id="first_name" placeholder="First Name" />
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label fw-bold">Last Name</label>
+                            <input type="text" class="form-control form-bakery" name="last_name" id="last_name" placeholder="Last Name" />
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start gap-3 my-4">
+                        <input class="form-check-input bakery-check mt-1" type="checkbox" id="agree" name="agree" />
+                        <label class="form-check-label" for="agree">
+                            I have read and agree to the <a href="#" class="link-terms">Terms</a> and <a href="#" class="link-terms">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <button class="btn btn-register w-100 py-3" type="submit">
+                        Register
+                    </button>
+                    <div id="popup-error" class="popup-error" style="display:none;"></div>
+
+                </form>
+                <div class="register-link mt-3">
+                    <span>Already have an account?</span>
+                    <a href="/login/">Login</a>
+                </div>
+            </div>
+            <!-- Image card -->
+            <div class="col-lg-6 order-2 order-lg-1">
+                <div class="tilt-frame mx-auto">
+                    <img src="{% static 'images/loginlogo.png' %}" alt="Dessert" class="tilt-photo" />
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    function showPopupError(msg) {
+        var popup = document.getElementById('popup-error');
+        popup.textContent = msg;
+        popup.style.display = 'block';
+        setTimeout(() => {
+            popup.style.display = 'none';
+        }, 2000);
+    }
+    document.getElementById('registerForm').onsubmit = function(e) {
+        var email = document.getElementById('email').value.trim();
+        var password = document.getElementById('password').value.trim();
+        var confirm = document.getElementById('confirm_password').value.trim();
+        var agree = document.getElementById('agree').checked;
+        if (!email || !password || !confirm) {
+            showPopupError('All fields are required.');
+            e.preventDefault();
+            return false;
+        }
+        if (password !== confirm) {
+            showPopupError('Passwords do not match.');
+            e.preventDefault();
+            return false;
+        }
+        if (!agree) {
+            showPopupError('You must agree to the terms.');
+            e.preventDefault();
+            return false;
+        }
+    };
+</script>
+
+<div id="registerPopup" class="popup-message" style="display:none;"></div>
+<script>
+function showRegisterPopup(msg, success=false) {
+    var popup = document.getElementById('registerPopup');
+    popup.innerText = msg;
+    popup.style.background = success ? '#e7f9e5' : '#ffd6d6';
+    popup.style.color = success ? '#217a3c' : '#c0392b';
+    popup.style.display = 'block';
+    setTimeout(function(){ popup.style.display = 'none'; }, 4000);
+}
+{% if error %}
+showRegisterPopup("{{ error|escapejs }}");
+{% endif %}
+{% if success %}
+showRegisterPopup("{{ success|escapejs }}", true);
+{% endif %}
+</script>
+{% endblock %}

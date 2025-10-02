@@ -1,0 +1,88 @@
+/* ===== Footer Only Styles ===== */
+:root {
+    --bg-bakery: #cf966a;
+    --ink: #1a1a1a;
+}
+
+.site-footer {
+    /* Layer 1: base color */
+    background-color: #f0e0b1;
+    /* soft bakery-beige */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Layer 2: pattern image on top of the color */
+.site-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("../images/footerbg.png");
+    background-repeat: no-repeat;
+    /* tile the pattern */
+    /* align nicely */
+    background-size: cover;
+    /* adjust scale as needed */
+    opacity: .12;
+    /* subtle, like your screenshot */
+    pointer-events: none;
+}
+
+.footer-heading {
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-bottom: .75rem;
+}
+
+.footer-list li+li {
+    margin-top: .4rem;
+}
+
+.footer-list a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.footer-list a:hover {
+    text-decoration: underline;
+}
+
+.footer-contact li {
+    margin-bottom: .5rem;
+}
+
+.footer-contact i {
+    width: 1.1rem;
+    text-align: center;
+}
+
+.social {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    background: #171717;
+    color: #fff;
+}
+
+.social:hover {
+    filter: brightness(1.15);
+}
+
+.social-ig {
+    background: #111;
+}
+
+.social-li {
+    background: #0a66c2;
+}
+
+.social-fb {
+    background: #1877f2;
+}
+
+.social-yt {
+    background: #ff0000;
+}

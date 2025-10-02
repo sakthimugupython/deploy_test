@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: cheribakery
+    env: python
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput"
+    startCommand: "gunicorn cheribakery.wsgi"
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+    staticPublishPath: staticfiles

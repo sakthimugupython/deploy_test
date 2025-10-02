@@ -1,0 +1,90 @@
+{% load static %}
+
+<nav class="navbar navbar-expand-lg navbar-light bg-bakery fixed-top py-2">
+    <div class="container-fluid flex-lg-column">
+        <div class="d-flex align-items-center w-100 top-row">
+            <a class="navbar-brand d-flex align-items-center brand-text" href="#">
+                <img src="{% static 'images/bakerylogo.png' %}" alt="Logo" class="img-fluid w-75">
+            </a>
+
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center order-3 order-lg-0 w-100 mt-2 mt-lg-0" id="navbarNav">
+                <ul class="navbar-nav main-nav align-items-lg-center gap-lg-3">
+                    <li class="nav-item fs-4"><a class="nav-link" aria-current="page" href="/">Home</a></li>
+                    <li class="nav-item fs-4"><a class="nav-link" href="/about/">About Us</a></li>
+                    <li class="nav-item fs-4"><a class="nav-link" href="/products/">Products</a></li>
+                    <li class="nav-item fs-4"><a class="nav-link" href="/blog/">Blog</a></li>
+                    <li class="nav-item fs-4"><a class="nav-link" href="/contact/">Contact Us</a></li>
+
+                    <li class="nav-item d-lg-none w-100 mt-3">
+                        <form role="search" method="get" action="/products/">
+                            <input class="form-control search-input" type="search" placeholder="SEARCH HERE" aria-label="Search" name="q">
+                        </form>
+                    </li>
+
+                    <li class="nav-item d-lg-none mt-3">
+                        <div class="d-flex align-items-center gap-3">
+                            {% if user.is_authenticated %}
+                            <a href="/wishlist/" title="My Wishlist" class="fs-5 me-3">
+                                <i class="fa-solid fa-heart"></i>
+                            </a>
+                            <i class="fa-regular fa-bell fs-5 me-3"></i>
+                            <a href="/cart/" title="My Cart" class="fs-5 me-3 position-relative">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:0.8rem;">{{ cart_count }}</span>
+                            </a>
+                            <a href="#" id="trackOrderBtn" title="Track Order" class="fs-5 me-3" data-bs-toggle="modal" data-bs-target="#trackOrderModal">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </a>
+                            {% endif %}
+                            {% if user.is_authenticated %}
+                            <form method="post" action="/logout/" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-login ms-auto">LOGOUT</button>
+                            </form>
+                            {% else %}
+                            <a href="/login/" class="btn btn-login ms-auto">LOGIN</a>
+                            {% endif %}
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="d-none d-lg-flex align-items-center ms-lg-3 right-cta">
+                {% if user.is_authenticated %}
+                <a href="/wishlist/" title="My Wishlist" class="fs-5 me-3">
+                    <i class="fa-solid fa-heart"></i>
+                </a>
+                <i class="fa-regular fa-bell fs-5 me-3"></i>
+                <a href="/cart/" title="My Cart" class="fs-5 me-3 position-relative">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:0.8rem;">{{ cart_count }}</span>
+                </a>
+                <a href="#" id="trackOrderBtn" title="Track Order" class="fs-5 me-3" data-bs-toggle="modal" data-bs-target="#trackOrderModal">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </a>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <div class="d-none d-lg-flex w-100 align-items-center second-row">
+            <form class="search-form" role="search" method="get" action="/products/">
+                <input class="form-control search-input" type="search" placeholder="SEARCH HERE" aria-label="Search" name="q" />
+            </form>
+            {% if user.is_authenticated %}
+            <form method="post" action="/logout/" style="display:inline;margin-top: -50px;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-login ms-auto">LOGOUT</button>
+            </form>
+            {% else %}
+            <a href="/login/" class="btn btn-login ms-auto">LOGIN</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<div style="height: 140px"></div>

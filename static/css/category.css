@@ -1,0 +1,47 @@
+/* Category Card Design for Products Page */
+.category-card {
+    background: #fff8ee;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1.5px 6px rgba(219, 180, 21, 0.08);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    height: 100%;
+}
+
+.category-card:hover {
+    box-shadow: 0 8px 32px rgba(219, 125, 56, 0.15), 0 2px 8px rgba(219, 180, 21, 0.12);
+}
+
+.category-img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    background: #f4e3c1;
+}
+
+.category-info {
+    background: #f4e3c1;
+    padding: 18px 8px 14px 8px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.category-name {
+    font-size: 1.5rem;
+    color: #222;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+}
+
+.category-count {
+    font-size: 1.15rem;
+    color: #dbb415;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}

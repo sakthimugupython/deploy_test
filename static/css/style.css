@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+
+:root {
+    --bg-bakery: #cf966a;
+    --bg-bakery-dark: #b77f54;
+    --accent-yellow: #f6cf3a;
+    --accent-yellow-dark: #e2bb21;
+    --ink: #1a1a1a;
+    --muted: #7a6a5c;
+    --search-bg: #f7efe7;
+}
+
+* {
+    font-family: "League Spartan", sans-serif !important;
+    box-sizing: border-box;
+}
+
+
+.fa,
+.fas,
+.far,
+.fal,
+.fab,
+.fa-solid,
+.fa-regular,
+.fa-light,
+.fa-thin,
+.fa-duotone,
+.fa-brands {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+}
+
+body {
+    margin: 0;
+    font-family: "League Spartan", sans-serif !important;
+    color: var(--ink);
+    background: #fff;
+}
+
+.navbar.bg-bakery {
+    background: var(--bg-bakery) !important;
+}
+
+.main-nav .nav-link {
+    color: var(--ink) !important;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.main-nav .nav-link:hover {
+    color: #000 !important;
+}
+
+.main-nav .nav-link.active {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+}
+
+.search-form {
+    position: relative;
+}
+
+.search-input {
+    width: clamp(280px, 36vw, 520px);
+    background: var(--search-bg);
+    border: none;
+    padding: .7rem 1.25rem;
+    border-radius: 28px;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .15), 0 2px 10px rgba(0, 0, 0, .12);
+}
+
+.search-input::placeholder {
+    color: #9a9086;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.search-input:focus {
+    outline: none;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .2), 0 3px 12px rgba(0, 0, 0, .18);
+}
+
+.right-cta i {
+    color: var(--ink);
+}
+
+.right-cta i:hover {
+    color: #000;
+}
+
+.btn-login {
+    background: var(--accent-yellow);
+    color: #000;
+    font-weight: 600;
+    border: 0;
+    letter-spacing: .5px;
+    border-radius: 24px;
+    padding: .55rem 1.5rem;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .18), 0 2px 10px rgba(0, 0, 0, .12);
+}
+
+.btn-login:hover {
+    background: var(--accent-yellow-dark);
+    color: #000;
+}
+
+.navbar-light .navbar-toggler {
+    border-color: rgba(0, 0, 0, .2);
+    color: rgba(0, 0, 0, .85);
+}
+
+.navbar-light .navbar-toggler:focus {
+    box-shadow: 0 0 0 .15rem rgba(0, 0, 0, .15);
+}
+
+.navbar-light .navbar-toggler-icon {
+    width: 1.5em;
+    height: 1.5em;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0,0,0,0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+
+@media (min-width: 992px) {
+    .navbar .container-fluid.flex-lg-column {
+        row-gap: .25rem;
+    }
+
+
+    .second-row {
+        position: relative;
+    }
+
+    .second-row .search-form {
+        margin: 0 auto;
+    }
+
+    .second-row .btn-login {
+        position: absolute;
+        right: 0;
+    }
+}
+
+
+@media (max-width: 991.98px) {
+    .brand-primary {
+        font-size: 28px;
+    }
+
+    .brand-sub {
+        display: none;
+    }
+
+
+    .top-row {
+        flex-wrap: wrap;
+        align-items: center;
+        width: 100%;
+    }
+
+    .navbar-collapse {
+        background: var(--bg-bakery);
+        padding: .75rem 1rem 1rem;
+        box-shadow: inset 0 1px 0 rgba(0, 0, 0, .15);
+        width: 100%;
+        order: 3;
+    }
+
+
+    .navbar-toggler {
+        border-color: rgba(0, 0, 0, .25);
+    }
+
+
+    .navbar-nav {
+        gap: 0;
+    }
+
+    .navbar-nav .nav-item+.nav-item {
+        border-top: 1px solid rgba(0, 0, 0, .06);
+    }
+
+    .main-nav .nav-link {
+        padding: .75rem .25rem;
+        font-weight: 800;
+        font-size: .98rem;
+    }
+
+    .main-nav .nav-link.active {
+        text-decoration: none;
+    }
+
+
+    .search-input {
+        width: 100%;
+        margin-top: .5rem;
+    }
+
+
+    .navbar-nav .d-flex {
+        flex-wrap: wrap;
+    }
+
+    .navbar-nav .d-flex .btn-login {
+        width: 100%;
+        margin-top: .75rem;
+    }
+}

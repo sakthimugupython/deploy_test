@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+<section class="about-section py-5" style="background:#fdf6ee; min-height:70vh;">
+    <div class="container">
+        <div class="row align-items-center">
+            <h2 class="fw-bold fs-1 text-center" style="color:#e67e22; letter-spacing:1px;">ABOUT US</h2>
+            <div class="col-lg-7 text-center text-lg-start mb-4 mb-lg-0">
+                <div class="about-text" style="font-size:2rem; color:#222; font-weight:600;">
+                    <div class="text-center">Baking From the Heart Since 2012</div>
+                    <div class="mt-2 text-center" style="font-weight:700; font-size:1.5rem;">
+                        At Cherii Bakery, every loaf, pastry, and cake tells a story. What started as a small kitchen passion has blossomed into a community favorite. We believe in using time-honored recipes, fresh local ingredients, and a generous sprinkle of love in every bite.
+                    </div>
+                    <div class="mt-3 text-center" style="font-weight:700; font-size:1.5rem;">
+                        Our mission is to bring joy through handcrafted baked goods made daily with care and dedication. Whether it’s your morning bread or a special occasion cake, we treat each creation as if it’s for family.
+                    </div>
+                    <div class="mt-3 text-center" style="font-weight:700; font-size:1.5rem;">
+                        We’re proud to serve our neighborhood, support local farmers, and bake a little happiness into every day.
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <img src="{% static 'images/about1.jpg' %}" alt="Bake it till you make it" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OUR STORY SECTION -->
+<section class="story-section py-5" style="background:#fdf6ee; min-height:55vh;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 text-center mb-4 mb-lg-0">
+                <img src="{% static 'images/about2.jpg' %}" alt="The Secret Ingredient is Always Love" class="img-fluid rounded shadow">
+            </div>
+            <div class="col-lg-7">
+                <h2 class="fw-bold mb-4 fs-1 text-center" style="color:#e67e22; letter-spacing:1px;">OUR STORY</h2>
+                <div class="story-text text-center" style="font-size:1.7rem; color:#222; font-weight:600;">
+                    Cherii Bakery began as a home kitchen dream and quickly became a beloved neighborhood treasure. Founded on the values of quality, community, and homemade charm, we bake everything fresh each day using family recipes and locally sourced ingredients.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT WE BELIEVE IN SECTION -->
+<main class="py-4 py-lg-5">
+    <div class="container">
+        <h1 class="section-title text-center mb-4 fw-bold">What We Believe In</h1>
+
+        <!-- Responsive 1/2/3/5 columns -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 g-4">
+            <!-- Card 1 -->
+            <div class="col">
+                <div class="belief-card h-100 text-center p-4">
+                    <div class="icon-wrap mb-2"><i class="fa-solid fa-bread-slice"></i></div>
+                    <h5 class="belief-title fs-5">Fresh, Handcrafted Daily</h5>
+                    <p class="mb-0 fw-bold fs-5">Every morning, our bakers start early to bring you the freshest breads, pastries, and cakes—made from scratch using real, wholesome ingredients.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col">
+                <div class="belief-card h-100 text-center p-4">
+                    <div class="icon-wrap mb-2"><i class="fa-solid fa-wheat-awn"></i></div>
+                    <h5 class="belief-title fs-5">Locally Sourced Ingredients</h5>
+                    <p class="mb-0 fw-bold fs-5">We partner with local farms and suppliers to ensure the highest quality and support our community.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col">
+                <div class="belief-card h-100 text-center p-4">
+                    <div class="icon-wrap mb-2"><i class="fa-solid fa-hands-praying"></i></div>
+                    <h5 class="belief-title fs-5">Unique & Custom Creations</h5>
+                    <p class="mb-0 fw-bold fs-5">From classic croissants to custom birthday cakes, we bake with creativity and care—tailored to your tastes and special occasions.</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col">
+                <div class="belief-card h-100 text-center p-4">
+                    <div class="icon-wrap mb-2"><i class="fa-solid fa-mug-hot"></i></div>
+                    <h5 class="belief-title fs-5">Warm, Welcoming Atmosphere</h5>
+                    <p class="mb-0 fw-bold fs-5">We’re more than just a bakery—we’re your neighborhood spot for sweet treats, good coffee, and friendly smiles.</p>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="col">
+                <div class="belief-card h-100 text-center p-4">
+                    <div class="icon-wrap mb-2"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h5 class="belief-title fs-5">Passion for Excellence</h5>
+                    <p class="mb-0 fw-bold fs-5">Baking is our passion, and it shows in every detail—from the golden crust to the last crumb.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- MEET THE BAKERY SECTION -->
+<section class="meet-bakery-section my-4">
+    <div class="container-fluid">
+        <div class="meet-panel mx-auto px-3 px-md-5 py-4 rounded-4" style="background:#faedbb; max-width:99%;">
+            <h2 class="fw-bold text-center mb-2" style="color:#de7d38; letter-spacing:1px; font-size:2rem;">MEET THE BAKERY</h2>
+            <div class="fw-bold text-center" style="font-size:1.5rem; color:#222;">
+                Our team is made up of passionate bakers who bring skill, creativity, and care to every product. From our Head Baker to our pastry chefs, everyone shares a commitment to quality and customer happiness.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COME VISIT US SECTION -->
+<section class="visit-section py-5" style="background:#fdf6ee;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7 mb-4 mb-lg-0">
+                <h2 class="fw-bold mb-3" style="color:#de7d38; letter-spacing:1px; text-align:center;">COME VISIT US</h2>
+                <div class="mb-3 text-center" style="font-size:1.5rem; color:#222; font-weight:500;">
+                    We’re severing smiles across Tamil Nadu with many franchise location!<br><br>
+                    Drop by your nearest branch and enjoy our fresh, handcrafted treats.
+                </div>
+                <div class="mt-4">
+                    <div class="fw-bold mb-2" style="color:#de7d38; font-size:1.5rem; text-align:left;">Head office:</div>
+                    <div class="ps-2" style="font-size:1.15rem; color:#222; font-weight:600; text-align:left;">
+                        Cherii bakery,<br>
+                        No.45, Anna Salai, T.Nager,<br>
+                        chennai-600 017,<br>
+                        Tamil Nadu, India
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <img src="{% static 'images/about3.jpg' %}" alt="Bakery Ingredients" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

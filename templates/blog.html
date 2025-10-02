@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+<section class="blog-hero-section py-5" style="background:#fdf6ee; min-height:70vh;">
+    <h2 class="blog-hero-title text-center mb-3 fs-1 pb-4">Welcome to Our Bakery Blog</h2>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 text-center mb-4 mb-lg-0">
+                <img src="{% static 'images/blog1.png' %}" alt="Fresh bread" class="img-fluid rounded shadow blog-hero-img">
+            </div>
+            <div class="col-lg-7">
+                <h4 class="blog-hero-subtitle text-center mb-3 fs-3">Fresh Bakes, Sweet Stories &amp; Artisan Inspiration</h4>
+                <div class="blog-hero-text text-center mx-auto fs-4">
+                    At Cherii Bakery, our passion for baking goes beyond the oven—it's a story we love to share. This blog is your go-to destination for everything sweet, savory, and lovingly handmade. Whether you're a fellow baker, a food lover, or just someone who enjoys the warmth of freshly baked bread, our blog is filled with something just for you.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- BLOG CATEGORIES SECTION -->
+<section class="blog-categories-section py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h3 class="find-title mb-3" style="color:#de7d38; font-weight:700; font-size:2rem;">What You’ll Find Here:</h3>
+                <div class="mb-3">
+                    <div class="cat-title" style="color:#de7d38; font-weight:600; font-size:1.7rem;">Behind-the-Scenes Stories</div>
+                    <div class="cat-desc pb-4 fw-bold" style="color:#222; font-size:1.5rem;">Get a peek inside our kitchen, meet our talented bakers, and learn what goes into creating your favorite pastries, cakes, and loaves.</div>
+
+                    <div class="cat-title" style="color:#de7d38; font-weight:600; font-size:1.7rem;">Seasonal Specials &amp; New Arrivals</div>
+                    <div class="cat-desc pb-4 fw-bold" style="color:#222; font-size:1.5rem;">Be the first to know about our latest menu additions, seasonal treats, and limited-edition goodies.</div>
+
+                    <div class="cat-title" style="color:#de7d38; font-weight:600; font-size:1.7rem;">Recipes &amp; Baking Tips</div>
+                    <div class="cat-desc pb-4 fw-bold" style="color:#222; font-size:1.5rem;">Try your hand at some of our favorite recipes and get expert tips to help you bake like a pro at home.</div>
+
+                    <div class="cat-title" style="color:#de7d38; font-weight:600; font-size:1.7rem;">Customer Spotlights &amp; Events</div>
+                    <div class="cat-desc pb-4 fw-bold" style="color:#222; font-size:1.5rem;">We love our community! Read about our amazing customers, featured events, and special moments shared in our bakery.</div>
+
+                    <div class="cat-title" style="color:#de7d38; font-weight:600; font-size:1.7rem;">Sustainability &amp; Ingredients</div>
+                    <div class="cat-desc mb-4 fw-bold" style="color:#222; font-size:1.5rem;">Learn more about the ingredients we use, our sourcing practices, and how we’re working to bake better—for you and the planet.</div>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <img src="{% static 'images/blog2.jpg' %}" alt="Blueberry Cake" class="img-fluid rounded shadow blog-cat-img">
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col text-center">
+                <div class="blog-bottom-tagline py-4" style="color:#de7d38; font-weight:600; font-size:1.5rem;">
+                    Whether you’re here for mouthwatering ideas or curious about what’s next in our oven, our blog is a delicious stop on your journey. Stay connected with us, leave a comment, and don’t forget to subscribe so you never miss a crumb!
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

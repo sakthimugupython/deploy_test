@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/category.css' %}">
+<link rel="stylesheet" href="{% static 'css/product.css' %}">
+<style>
+    body,
+    .wishlist-bg {
+        background: #fbf4eb !important;
+    }
+
+    .wishlist-toolbar {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .wishlist-btn {
+        background: #fff8ee;
+        border: 1.5px solid #dbb415;
+        color: #222;
+        border-radius: 1.5rem;
+        font-weight: 600;
+        padding: 0.4rem 1.3rem;
+        letter-spacing: 1px;
+        transition: background 0.15s;
+    }
+
+    .wishlist-btn:hover {
+        background: #dbb415;
+        color: #fff;
+    }
+
+    .wishlist-footer-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #f2eee9;
+        color: #888;
+        font-size: 1rem;
+        padding: 0.4rem 2rem 0.4rem 1.5rem;
+        border-top: 1px solid #f1e2b5;
+        z-index: 100;
+    }
+</style>
+<div class="container-fluid py-4 wishlist-bg" style="min-height:95vh;">
+    <div class="wishlist-toolbar">
+        <button class="wishlist-btn" id="remove-all-btn">REMOVE ALL</button>
+        <button class="wishlist-btn">NEXT</button>
+    </div>
+    <div class="row g-4">
+        {% for product in products %}
+        <div class="col-md-4 col-lg-3">
+            <a href="{% url 'product_detail' product.id %}" class="text-decoration-none">
+                <div class="product-card mb-4 position-relative">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" class="product-img h-100" alt="{{ product.name }}">
+                    {% endif %}
+                    <button class="fav-btn position-absolute top-0 end-0 m-3 rounded-circle border-0 bg-transparent" title="Remove from wishlist" style="z-index:2;" data-product-id="{{ product.id }}">
+                        <i class="fa-solid fa-heart fs-3" style="color:#dbb415;"></i>
+                    </button>
+                    <div class="product-info text-center">
+                        <div class="product-name fs-5 fw-bold">{{ product.name|upper }}</div>
+                        {% if product.price %}
+                        <div class="product-price">FROM: ₹{{ product.price }} <span class="product-unit">PER KG</span></div>
+                        {% endif %}
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted">You have no products in your wishlist yet.</div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,115 @@
+/* CheriBakery Homepage Custom Styles */
+
+/* Product Card Search Result Styles */
+.product-card {
+  background: #fdf7ef;
+  border-radius: 18px;
+  box-shadow: 0 2px 16px rgba(222,125,56,0.07);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.product-card:hover {
+  box-shadow: 0 4px 32px rgba(222,125,56,0.13);
+}
+.product-img-top {
+  border-radius: 18px 18px 0 0;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  width: 100%;
+  background: #fff;
+}
+.product-info-bar {
+  background: #f9eedc;
+  border-radius: 0 0 18px 18px;
+  padding: 1rem 0.5rem 0.5rem 0.5rem;
+}
+.wishlist-btn {
+  border: none;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  color: #de7d38;
+  transition: color 0.2s;
+}
+.wishlist-btn:hover, .wishlist-btn:focus {
+  color: #dbb415;
+  background: #fff9ec;
+}
+
+.hero-carousel-section {
+    background: #fffaf4;
+    min-height: 70vh;
+}
+.carousel-title {
+    color: #de7d38;
+    font-weight: 700;
+    font-size: 2.8rem;
+    letter-spacing: 1px;
+}
+.carousel-description {
+    color: #222;
+    font-size: 1.25rem;
+    margin-bottom: 1.2rem;
+}
+.carousel-btn {
+    background: #de7d38;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 30px;
+    padding: 0.6rem 2.2rem;
+    font-size: 1.1rem;
+    border: none;
+    transition: background 0.2s;
+}
+.carousel-btn:hover {
+    background: #a6541b;
+}
+.carousel-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 400px;
+    padding: 2rem 3rem 2rem 3rem;
+}
+.carousel-text {
+    max-width: 420px;
+}
+.carousel-image img {
+    max-width: 340px;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+@media (max-width: 991px) {
+    .carousel-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1rem;
+    }
+    .carousel-image img {
+        margin-top: 1.5rem;
+    }
+}
+
+/* Review Cards */
+.review-card {
+    border: 1.5px solid #f2e2cb;
+    background: #fff;
+    box-shadow: 0 2px 16px rgba(222,125,56,0.07);
+}
+
+/* Decorative Flower Divider */
+.decorative-divider {
+    margin: 2.5rem auto;
+    display: block;
+}
+
+/* Direct Visits Section */
+.direct-visits-section {
+    background: #fdf7ef;
+    padding: 1.2rem 0;
+    font-size: 1.5rem;
+}
+
+/* FAQ Section */
+.faq-list li strong {
+    color: #de7d38;
+}

@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% block content %}
+
+<!-- Hero Image Slider Section -->
+<div class="container-fluid p-0 hero-slider-section">
+    <div id="heroImageCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="2000">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <a href="/products/"><img src="{% static 'images/homec1.png' %}" class="d-block w-100 hero-slider-img" alt="Hero 1"></a>
+            </div>
+            <div class="carousel-item">
+                <a href="/products/"><img src="{% static 'images/homec2.png' %}" class="d-block w-100 hero-slider-img" alt="Hero 2"></a>
+            </div>
+            <div class="carousel-item">
+                <a href="/products/"><img src="{% static 'images/homec3.png' %}" class="d-block w-100 hero-slider-img" alt="Hero 3"></a>
+            </div>
+            <div class="carousel-item">
+                <a href="/products/"><img src="{% static 'images/homec4.png' %}" class="d-block w-100 hero-slider-img" alt="Hero 4"></a>
+            </div>
+            <div class="carousel-item">
+                <a href="/products/"><img src="{% static 'images/homec5.png' %}" class="d-block w-100 hero-slider-img" alt="Hero 5"></a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Why Choose Us Section -->
+<div class="container-fluid py-5" style="background:#fbf4eb;">
+    <h2 class="text-center fw-bold fs-1 mb-5" style="color:#de7d38;">Why Choose Us</h2>
+    <div class="row g-4 justify-content-evenly">
+        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+            <div class="card h-100 shadow-sm text-center p-3" style="border-radius:16px;">
+                <div class="mb-2"><i class="fa-solid fa-cake-candles" style="font-size:2.5rem;color:#dbb415;"></i></div>
+                <h5 class="fw-bold" style="color:#de7d38;">Fresh, Handcrafted Daily</h5>
+                <div class="fs-5 fw-semibold">Every morning, our bakers start early to bring you the freshest breads, pastries, and cakes—made from scratch using real, wholesome ingredients.</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+            <div class="card h-100 shadow-sm text-center p-3" style="border-radius:16px;">
+                <div class="mb-2"><i class="fa-solid fa-seedling" style="font-size:2.5rem;color:#dbb415;"></i></div>
+                <h5 class="fw-bold" style="color:#de7d38;">Locally Sourced Ingredients</h5>
+                <div class="fs-5 fw-semibold">We partner with local farms and suppliers to ensure the highest quality and support our community.</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+            <div class="card h-100 shadow-sm text-center p-3" style="border-radius:16px;">
+                <div class="mb-2"><i class="fa-solid fa-star" style="font-size:2.5rem;color:#dbb415;"></i></div>
+                <h5 class="fw-bold" style="color:#de7d38;">Unique & Custom Creations</h5>
+                <div class="fs-5 fw-semibold">From classic croissants to custom birthday cakes, we bake with creativity and care—tailored to your tastes and special occasions.</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+            <div class="card h-100 shadow-sm text-center p-3" style="border-radius:16px;">
+                <div class="mb-2"><i class="fa-solid fa-mug-hot" style="font-size:2.5rem;color:#dbb415;"></i></div>
+                <h5 class="fw-bold" style="color:#de7d38;">Warm, Welcoming Atmosphere</h5>
+                <div class="fs-5 fw-semibold">We’re more than just a bakery—we’re your neighborhood spot for sweet treats, good coffee, and friendly smiles.</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+            <div class="card h-100 shadow-sm text-center p-3" style="border-radius:16px;">
+                <div class="mb-2"><i class="fa-solid fa-graduation-cap" style="font-size:2.5rem;color:#dbb415;"></i></div>
+                <h5 class="fw-bold" style="color:#de7d38;">Passion for Excellence</h5>
+                <div class="fs-5 fw-semibold">Baking is our passion, and it shows in every detail—from the golden crust to the last crumb.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Offers & Deals Section -->
+<div class="container-fluid p-0 py-5">
+    <h2 class="text-center fw-bold fs-1 py-4" style="color:#de7d38; letter-spacing:1px;">OFFERS &amp; DEALS</h2>
+    <div class="container-fluid" style="background-image: url({% static 'images/home3.png' %}); background-size: contain; background-position: center; background-repeat: no-repeat; height: 70vh;">
+
+    </div>
+</div>
+
+<!-- FAQ Section -->
+<div class="container-fluid">
+    <h2 class="text-center fw-bold fs-1 mb-5" style="color:#de7d38; letter-spacing:1px;">COMMON QUESTION FOR CUSTOMERS</h2>
+    <div class="row align-items-center">
+        <div class="col-md-7">
+            <ol class="faq-list" style="font-size:1.1rem;">
+                <li class="mb-3">
+                    <strong class="fs-3">What kind of content do you post on your blog?</strong>
+                    <div class="fs-5 fw-semibold">We share a variety of content including baking tips, behind-the-scenes stories from our bakery, seasonal updates, recipes, product highlights, and community events.</div>
+                </li>
+                <li class="mb-3">
+                    <strong class="fs-3">How often do you update the blog?</strong>
+                    <div class="fs-5 fw-semibold">We aim to post new content at least once or twice a month. Check back regularly or subscribe to our newsletter for updates!</div>
+                </li>
+                <li class="mb-3">
+                    <strong class="fs-3">Can I request a blog topic or recipe?</strong>
+                    <div class="fs-5 fw-semibold">Absolutely! We love hearing from our readers. If there’s a recipe or topic you'd like us to cover, feel free to contact us or leave a comment on a blog post.</div>
+                </li>
+                <li class="mb-3">
+                    <strong class="fs-3">Are the recipes you share easy to follow for beginners?</strong>
+                    <div class="fs-5 fw-semibold">Yes! We include clear instructions, tips, and sometimes even step-by-step photos to help bakers of all levels enjoy the process.</div>
+                </li>
+                <li class="mb-3">
+                    <strong class="fs-3">Do you feature guest posts or collaborations?</strong>
+                    <div class="fs-5 fw-semibold">We’re open to collaborating with local chefs, food bloggers, and other creatives in the community!</div>
+                </li>
+            </ol>
+        </div>
+        <div class="col-md-5 text-center">
+            <img src="{% static 'images/home4.png' %}" alt="Dessert" class="img-fluid rounded shadow" style="max-width:340px;">
+        </div>
+    </div>
+</div>
+
+<!-- Decorative Flower Section -->
+<div class="container-fluid">
+    <div class="d-flex justify-content-center">
+        <img src="{% static 'images/homeflower.png' %}" alt="Decorative Divider" style="max-width:620px; width:100%; height:auto;">
+    </div>
+</div>
+
+<!-- Customer Reviews Section -->
+<div class="container-fluid py-5">
+    <h2 class="text-center fw-bold fs-1 mb-5" style="color:#de7d38;">OUR CUSTOMERS LOVE</h2>
+    <div class="row justify-content-center align-items-center">
+        <div class="col-md-5 mb-4 mb-md-0">
+            <div class="review-card card text-center p-4 mx-auto h-100" style="border-radius:14px; max-width:340px;">
+                <img src="{% static 'images/review1.png' %}" class="rounded-circle mx-auto mb-3" style="width:60px;height:60px;object-fit:cover;" alt="Customer 1">
+                <div class="review-text fs-5 fw-semibold">"A hidden gem with real passion behind every bake."<br>“You can taste the quality in every bite. It’s clear they care deeply about their craft.”<br><span class="fw-normal">— Daniel K., Chef &amp; Culinary Enthusiast</span></div>
+            </div>
+        </div>
+        <div class="col-md-5 mb-4 mb-md-0">
+            <div class="review-card card text-center p-4 mx-auto h-100" style="border-radius:14px; max-width:340px;">
+                <img src="{% static 'images/review2.png' %}" class="rounded-circle mx-auto mb-3" style="width:60px;height:60px;object-fit:cover; background:#fff;" alt="Customer 2">
+                <div class="review-text fs-5 fw-semibold">"The kids love the cookies—and so do I!"<br>“We stop by after school for their chocolate chip cookies. Soft, gooey, and always fresh.”<br><span class="fw-normal">— Lena W., Mom of Two</span></div>
+            </div>
+        </div>
+        <div class="col-md-1 d-flex align-items-center justify-content-center">
+            <button class="btn btn-light border rounded-circle" id="review-next-btn" style="font-size:2rem;">
+                <span>&#8594;</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const reviewSets = [
+        [{
+                img: "{% static 'images/review1.png' %}",
+                text: '"A hidden gem with real passion behind every bake."<br>“You can taste the quality in every bite. It’s clear they care deeply about their craft.”<br><span class="fw-normal">— Daniel K., Chef & Culinary Enthusiast</span>'
+            },
+            {
+                img: "{% static 'images/review2.png' %}",
+                text: '"The kids love the cookies—and so do I!"<br>“We stop by after school for their chocolate chip cookies. Soft, gooey, and always fresh.”<br><span class="fw-normal">— Lena W., Mom of Two</span>'
+            }
+        ],
+        [{
+                img: "{% static 'images/review3.png' %}",
+                text: '"Best birthday cake ever! The custom design was perfect and the flavor was incredible."<br><span class="fw-normal">— Priya S., Happy Customer</span>'
+            },
+            {
+                img: "{% static 'images/review4.png' %}",
+                text: '"Friendly staff and a cozy atmosphere. My go-to bakery for weekend treats!"<br><span class="fw-normal">— Alex R., Local Resident</span>'
+            }
+        ]
+    ];
+    let reviewIndex = 0;
+    const updateReviews = () => {
+        const cards = document.querySelectorAll('.review-card');
+        reviewSets[reviewIndex].forEach((review, i) => {
+            cards[i].querySelector('img').src = review.img;
+            cards[i].querySelector('.review-text').innerHTML = review.text;
+        });
+    };
+    document.getElementById('review-next-btn').addEventListener('click', function() {
+        reviewIndex = (reviewIndex + 1) % reviewSets.length;
+        updateReviews();
+    });
+</script>
+
+<div id="indexPopup" class="popup-message" style="display:none;"></div>
+<script>
+    function showIndexPopup(msg, success = false) {
+        var popup = document.getElementById('indexPopup');
+        popup.innerText = msg;
+        popup.style.background = success ? '#e7f9e5' : '#ffd6d6';
+        popup.style.color = success ? '#217a3c' : '#c0392b';
+        popup.style.display = 'block';
+        setTimeout(function() {
+            popup.style.display = 'none';
+        }, 4000);
+    }
+    {% if success %}
+    showIndexPopup("{{ success|escapejs }}", true);
+    {% endif %}
+</script>
+{% endblock %}
